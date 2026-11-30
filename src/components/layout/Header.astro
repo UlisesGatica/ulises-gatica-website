@@ -1,0 +1,129 @@
+---
+import Container from '@/components/ui/Container.astro';
+import Button from '@/components/ui/Button.astro';
+import Logo from '@/components/ui/Logo.astro';
+import { mainNav, primaryCta, site } from '@/config/site';
+
+const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isActive = (href: string) =>
+  href === '/' ? currentPath === '/' : currentPath === href || currentPath.startsWith(`${href}/`);
+---
+
+<header class="sticky top-0 z-50 border-b border-champagne/10 bg-espresso/90 backdrop-blur-md">
+  <Container class="flex h-18 items-center justify-between gap-6 sm:h-20">
+    <a href="/" class="shrink-0" aria-label={`${site.name} — Home`}>
+      <Logo size="sm" />
+    </a>
+
+    <!-- Desktop navigation -->
+    <nav aria-label="Main" class="hidden lg:block">
+      <ul class="flex items-center gap-9">
+        {
+          mainNav.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                aria-current={isActive(item.href) ? 'page' : undefined}
+                class:list={[
+                  'relative py-2 text-sm font-medium tracking-wide transition-colors duration-200',
+                  'after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:bg-champagne after:transition-transform after:duration-300',
+                  isActive(item.href)
+                    ? 'text-champagne after:scale-x-100'
+                    : 'text-cream/80 hover:text-cream after:scale-x-0 hover:after:scale-x-100',
+                ]}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <div class="hidden sm:block">
+        <Button href={primaryCta.href} size="sm">{primaryCta.label}</Button>
+      </div>
+
+      <!-- Mobile menu toggle -->
+      <button
+        type="button"
+        class="inline-flex size-11 items-center justify-center rounded-full border border-champagne/30 text-cream transition-colors hover:border-champagne lg:hidden"
+        aria-controls="mobile-nav"
+        aria-expanded="false"
+        aria-label="Open menu"
+        data-nav-toggle
+      >
+        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path data-icon-open stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"></path>
+          <path data-icon-close class="hidden" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"></path>
+        </svg>
+      </button>
+    </div>
+  </Container>
+
+  <!-- Mobile navigation panel -->
+  <nav
+    id="mobile-nav"
+    aria-label="Main"
+    class="border-t border-champagne/10 bg-espresso lg:hidden"
+    data-nav-panel
+    hidden
+  >
+    <Container class="py-6">
+      <ul class="flex flex-col">
+        {
+          mainNav.map((item) => (
+            <li class="border-b border-champagne/10 last:border-b-0">
+              <a
+                href={item.href}
+                aria-current={isActive(item.href) ? 'page' : undefined}
+                class:list={[
+                  'flex items-center justify-between py-4 font-display text-2xl transition-colors',
+                  isActive(item.href) ? 'text-champagne' : 'text-cream hover:text-champagne',
+                ]}
+              >
+                {item.label}
+                <span aria-hidden="true" class="text-base text-taupe">→</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <Button href={primaryCta.href} class="mt-6 w-full sm:hidden">
+        {primaryCta.label}
+      </Button>
+    </Container>
+  </nav>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('[data-nav-toggle]');
+  const panel = document.querySelector<HTMLElement>('[data-nav-panel]');
+  const iconOpen = toggle?.querySelector('[data-icon-open]');
+  const iconClose = toggle?.querySelector('[data-icon-close]');
+  const desktop = window.matchMedia('(min-width: 64rem)');
+
+  function setOpen(open: boolean) {
+    if (!toggle || !panel) return;
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    panel.hidden = !open;
+    iconOpen?.classList.toggle('hidden', open);
+    iconClose?.classList.toggle('hidden', !open);
+  }
+
+  toggle?.addEventListener('click', () => {
+    setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && toggle?.getAttribute('aria-expanded') === 'true') {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+
+  panel?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setOpen(false)));
+  desktop.addEventListener('change', (event) => event.matches && setOpen(false));
+</script>

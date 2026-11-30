@@ -1,0 +1,45 @@
+---
+import Container from '@/components/ui/Container.astro';
+import Button from '@/components/ui/Button.astro';
+import FlowLines from '@/components/ui/FlowLines.astro';
+import { primaryCta, site } from '@/config/site';
+import { services } from '@/data/services';
+---
+
+<section class="relative isolate overflow-hidden">
+  <!-- Soft champagne glow + flowing lines (decorative) -->
+  <div
+    aria-hidden="true"
+    class="absolute -top-40 left-1/2 -z-10 h-[36rem] w-[60rem] -translate-x-1/2 rounded-full bg-champagne/10 blur-3xl"
+  >
+  </div>
+  <FlowLines class="-z-10 translate-y-28 sm:translate-y-36" />
+
+  <Container class="flex min-h-[calc(100svh-4.5rem)] flex-col items-center justify-center py-24 text-center sm:min-h-[calc(100svh-5rem)] sm:py-32">
+    <p class="eyebrow">{site.descriptor}</p>
+
+    <h1 class="mt-6 max-w-4xl text-5xl leading-[1.05] text-cream sm:text-7xl lg:text-8xl">
+      Helping Your Business Generate <em class="font-normal text-champagne">More Leads.</em>
+    </h1>
+
+    <div class="rule-fade mt-10 w-full max-w-md"></div>
+
+    <ul class="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-sm font-medium tracking-wide text-cream/85 sm:text-base">
+      {
+        services.map((service, index) => (
+          <li class="flex items-center gap-6">
+            {index > 0 && <span aria-hidden="true" class="h-4 w-px bg-taupe" />}
+            <a href={`/services#${service.slug}`} class="transition-colors hover:text-champagne">
+              {service.title}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="mt-12 flex w-full flex-col items-center justify-center gap-4 sm:w-auto sm:flex-row">
+      <Button href={primaryCta.href} class="w-full sm:w-auto">{primaryCta.label}</Button>
+      <Button href="/services" variant="secondary" class="w-full sm:w-auto">View Services</Button>
+    </div>
+  </Container>
+</section>

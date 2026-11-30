@@ -1,0 +1,41 @@
+---
+import Container from '@/components/ui/Container.astro';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import ServiceIcon from '@/components/ui/ServiceIcon.astro';
+import { services } from '@/data/services';
+---
+
+<section id="services" class="border-t border-champagne/10 py-24 sm:py-32">
+  <Container>
+    <SectionHeading eyebrow="Services" title="What I Do" />
+
+    <ul class="mt-14 grid gap-5 md:grid-cols-3">
+      {
+        services.map((service, index) => (
+          <li>
+            <a
+              href={`/services#${service.slug}`}
+              class="group flex h-full flex-col rounded-2xl border border-champagne/15 bg-cream/[0.03] p-8 transition-colors duration-300 hover:border-champagne/50 hover:bg-cream/[0.05]"
+            >
+              <div class="flex items-center justify-between">
+                <span class="inline-flex size-12 items-center justify-center rounded-full border border-champagne/30 text-champagne">
+                  <ServiceIcon name={service.icon} />
+                </span>
+                <span class="font-display text-2xl text-taupe">0{index + 1}</span>
+              </div>
+              <h3 class="mt-8 text-3xl text-cream">{service.title}</h3>
+              <p class="mt-1 text-xs font-semibold uppercase tracking-[0.2em] text-champagne">{service.platform}</p>
+              <p class="mt-5 flex-1 leading-relaxed text-cream/75">{service.summary}</p>
+              <span class="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-champagne">
+                Learn more
+                <span aria-hidden="true" class="transition-transform duration-300 group-hover:translate-x-1">
+                  →
+                </span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </Container>
+</section>

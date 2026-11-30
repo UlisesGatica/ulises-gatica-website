@@ -1,0 +1,37 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/ui/PageHeader.astro';
+import Container from '@/components/ui/Container.astro';
+import Placeholder from '@/components/ui/Placeholder.astro';
+import ServiceIcon from '@/components/ui/ServiceIcon.astro';
+import CtaBand from '@/components/home/CtaBand.astro';
+import { services } from '@/data/services';
+---
+
+<BaseLayout title="Services" description="Meta Ads, Google Ads, and Website Design by Ulises Gatica.">
+  <PageHeader eyebrow="Services" title="Meta Ads, Google Ads & Website Design" />
+
+  {
+    services.map((service, index) => (
+      <section id={service.slug} class="scroll-mt-24 border-b border-champagne/10 py-20 sm:py-24">
+        <Container class="grid gap-10 lg:grid-cols-12">
+          <div class="lg:col-span-4">
+            <span class="font-display text-2xl text-taupe">0{index + 1}</span>
+            <div class="mt-4 flex items-center gap-4">
+              <span class="inline-flex size-12 items-center justify-center rounded-full border border-champagne/30 text-champagne">
+                <ServiceIcon name={service.icon} />
+              </span>
+              <h2 class="text-4xl text-cream">{service.title}</h2>
+            </div>
+            <p class="mt-3 text-xs font-semibold uppercase tracking-[0.2em] text-champagne">{service.platform}</p>
+          </div>
+          <div class="lg:col-span-8">
+            <Placeholder note={`${service.title} details and pricing coming soon.`} />
+          </div>
+        </Container>
+      </section>
+    ))
+  }
+
+  <CtaBand />
+</BaseLayout>

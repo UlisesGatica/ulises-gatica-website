@@ -1,0 +1,109 @@
+---
+import Container from '@/components/ui/Container.astro';
+import Logo from '@/components/ui/Logo.astro';
+import { contact, mainNav, site, socials } from '@/config/site';
+import { services } from '@/data/services';
+
+const year = new Date().getFullYear();
+
+const contactItems = [
+  contact.phone && contact.phoneHref && { label: contact.phone, href: `tel:${contact.phoneHref}` },
+  contact.email && { label: contact.email, href: `mailto:${contact.email}` },
+  contact.messengerUrl && { label: 'Facebook Messenger', href: contact.messengerUrl, external: true },
+].filter(Boolean) as { label: string; href: string; external?: boolean }[];
+---
+
+<footer class="border-t border-champagne/10 bg-espresso">
+  <Container class="grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
+    <div class="sm:col-span-2 lg:col-span-5">
+      <a href="/" aria-label={`${site.name} — Home`} class="inline-block">
+        <Logo size="md" />
+      </a>
+      <p class="mt-6 max-w-sm font-display text-xl italic text-cream/90">{site.tagline}</p>
+    </div>
+
+    <div class="lg:col-span-2">
+      <h2 class="eyebrow">Explore</h2>
+      <ul class="mt-5 space-y-3 text-sm">
+        {
+          mainNav.map((item) => (
+            <li>
+              <a href={item.href} class="text-cream/75 transition-colors hover:text-champagne">
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="lg:col-span-2">
+      <h2 class="eyebrow">Services</h2>
+      <ul class="mt-5 space-y-3 text-sm">
+        {
+          services.map((service) => (
+            <li>
+              <a href={`/services#${service.slug}`} class="text-cream/75 transition-colors hover:text-champagne">
+                {service.title}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="lg:col-span-3">
+      <h2 class="eyebrow">Contact</h2>
+      <ul class="mt-5 space-y-3 text-sm">
+        {
+          contactItems.length > 0 ? (
+            contactItems.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  class="text-cream/75 transition-colors hover:text-champagne"
+                  {...(item.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))
+          ) : (
+            <li>
+              <a href="/contact" class="text-cream/75 transition-colors hover:text-champagne">
+                Get in touch →
+              </a>
+            </li>
+          )
+        }
+        {contact.location && <li class="text-cream/75">{contact.location}</li>}
+      </ul>
+
+      {
+        socials.length > 0 && (
+          <ul class="mt-6 flex flex-wrap gap-4 text-sm">
+            {socials.map((social) => (
+              <li>
+                <a
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-cream/75 transition-colors hover:text-champagne"
+                >
+                  {social.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </div>
+  </Container>
+
+  <div class="border-t border-champagne/10">
+    <Container class="flex flex-col gap-2 py-6 text-xs text-cream/60 sm:flex-row sm:items-center sm:justify-between">
+      <p>&copy; {year} {site.name}. All rights reserved.</p>
+      <p class="uppercase tracking-[0.2em]">{site.descriptor}</p>
+    </Container>
+  </div>
+</footer>

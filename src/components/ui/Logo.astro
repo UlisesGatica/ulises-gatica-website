@@ -1,0 +1,47 @@
+---
+/**
+ * Brand logo lockup: the existing UG monogram artwork + the business name as real text.
+ *
+ * The monogram is the approved reference artwork (square, with its own decorative
+ * background). It is displayed as-is — never redrawn. When a clean transparent
+ * logo file is ready, replace `src/assets/brand/ug-monogram.png` (same name) or
+ * update the import below; nothing else needs to change.
+ */
+import { Image } from 'astro:assets';
+import monogram from '@/assets/brand/ug-monogram.png';
+import { site } from '@/config/site';
+
+interface Props {
+  size?: 'sm' | 'md' | 'lg';
+  showText?: boolean;
+  class?: string;
+}
+
+const { size = 'md', showText = true, class: className = '' } = Astro.props;
+
+const markSize = { sm: 36, md: 44, lg: 64 }[size];
+---
+
+<span class:list={['inline-flex items-center gap-3', className]}>
+  <Image
+    src={monogram}
+    alt={showText ? '' : `${site.name} logo`}
+    width={markSize}
+    height={markSize}
+    densities={[1, 2]}
+    class="shrink-0 rounded-md ring-1 ring-champagne/25"
+    loading="eager"
+  />
+  {
+    showText && (
+      <span class="flex flex-col leading-none">
+        <span class="font-display text-lg font-medium uppercase tracking-[0.22em] text-cream sm:text-xl">
+          {site.name}
+        </span>
+        <span class="mt-1.5 text-[0.6rem] font-semibold uppercase tracking-[0.24em] text-champagne sm:text-[0.65rem]">
+          {site.descriptor}
+        </span>
+      </span>
+    )
+  }
+</span>

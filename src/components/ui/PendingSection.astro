@@ -1,0 +1,25 @@
+---
+/**
+ * A titled section whose body content is still to be written.
+ * Swap this for the real section component when its content is ready.
+ */
+import Container from '@/components/ui/Container.astro';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import Placeholder from '@/components/ui/Placeholder.astro';
+
+interface Props {
+  id?: string;
+  eyebrow?: string;
+  title: string;
+  note?: string;
+}
+
+const { id, eyebrow, title, note } = Astro.props;
+---
+
+<section id={id} class="border-t border-champagne/10 py-24 sm:py-32">
+  <Container>
+    <SectionHeading eyebrow={eyebrow} title={title} />
+    <Placeholder class="mt-12" note={note} />
+  </Container>
+</section>

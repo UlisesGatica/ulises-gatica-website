@@ -1,0 +1,17 @@
+---
+import Container from '@/components/ui/Container.astro';
+import Button from '@/components/ui/Button.astro';
+import FlowLines from '@/components/ui/FlowLines.astro';
+import { primaryCta, site } from '@/config/site';
+---
+
+<section class="relative isolate overflow-hidden border-t border-champagne/10 py-24 sm:py-32">
+  <FlowLines class="-z-10 rotate-180 opacity-70" />
+  <Container class="text-center">
+    <p class="eyebrow">Let's Work Together</p>
+    <h2 class="mx-auto mt-5 max-w-3xl text-4xl text-cream sm:text-6xl">{site.tagline}</h2>
+    <div class="mt-10">
+      <Button href={primaryCta.href}>{primaryCta.label}</Button>
+    </div>
+  </Container>
+</section>

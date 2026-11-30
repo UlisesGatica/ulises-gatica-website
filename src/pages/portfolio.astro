@@ -1,0 +1,19 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/ui/PageHeader.astro';
+import Container from '@/components/ui/Container.astro';
+import Placeholder from '@/components/ui/Placeholder.astro';
+import CtaBand from '@/components/home/CtaBand.astro';
+---
+
+<BaseLayout title="Portfolio" description="Website design and digital marketing work by Ulises Gatica.">
+  <PageHeader eyebrow="Portfolio" title="Selected Work" />
+
+  <section class="py-20 sm:py-24">
+    <Container>
+      <Placeholder note="Portfolio projects coming soon." />
+    </Container>
+  </section>
+
+  <CtaBand />
+</BaseLayout>

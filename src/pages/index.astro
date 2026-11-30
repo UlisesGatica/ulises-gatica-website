@@ -1,0 +1,20 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Hero from '@/components/home/Hero.astro';
+import ServicesOverview from '@/components/home/ServicesOverview.astro';
+import CtaBand from '@/components/home/CtaBand.astro';
+import PendingSection from '@/components/ui/PendingSection.astro';
+---
+
+<BaseLayout>
+  <Hero />
+  <ServicesOverview />
+
+  <!-- Sections below are structured and waiting on final content. -->
+  <PendingSection id="process" eyebrow="Process" title="How It Works" note="Process steps coming soon." />
+  <PendingSection id="pricing" eyebrow="Pricing" title="Plans & Pricing" note="Pricing details coming soon." />
+  <PendingSection id="work" eyebrow="Portfolio" title="Selected Work" note="Portfolio projects coming soon." />
+  <PendingSection id="about" eyebrow="About" title="Meet Ulises" note="About section coming soon." />
+
+  <CtaBand />
+</BaseLayout>
