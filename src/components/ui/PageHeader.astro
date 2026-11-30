@@ -1,0 +1,26 @@
+---
+import Container from '@/components/ui/Container.astro';
+import FlowLines from '@/components/ui/FlowLines.astro';
+
+interface Props {
+  eyebrow?: string;
+  title: string;
+}
+
+const { eyebrow, title } = Astro.props;
+---
+
+<section class="relative overflow-hidden border-b border-champagne/10">
+  <FlowLines class="opacity-60" />
+  <Container class="relative py-20 sm:py-28">
+    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+    <h1 class:list={['max-w-3xl text-5xl text-cream sm:text-6xl', eyebrow && 'mt-4']}>{title}</h1>
+    {
+      Astro.slots.has('default') && (
+        <div class="mt-6 max-w-2xl text-lg leading-relaxed text-cream/75">
+          <slot />
+        </div>
+      )
+    }
+  </Container>
+</section>

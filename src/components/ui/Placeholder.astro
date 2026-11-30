@@ -1,0 +1,22 @@
+---
+/**
+ * Marks a section whose final content hasn't been written yet.
+ * Search the codebase for "<Placeholder" to find every spot still waiting on content.
+ */
+interface Props {
+  note?: string;
+  class?: string;
+}
+
+const { note = 'Content coming soon.', class: className = '' } = Astro.props;
+---
+
+<div
+  class:list={[
+    'flex min-h-40 flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-champagne/25 bg-cream/[0.02] px-6 py-12 text-center',
+    className,
+  ]}
+>
+  <span aria-hidden="true" class="h-px w-10 bg-champagne/50"></span>
+  <p class="text-sm tracking-wide text-cream/70">{note}</p>
+</div>

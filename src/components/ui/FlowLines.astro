@@ -1,0 +1,42 @@
+---
+/**
+ * Decorative flowing champagne lines — a subtle nod to the brand's line motif.
+ * Purely decorative: hidden from assistive tech and non-interactive.
+ */
+interface Props {
+  class?: string;
+}
+
+const { class: className = '' } = Astro.props;
+
+const strands = Array.from({ length: 7 }, (_, i) => i);
+// Unique id so multiple instances on one page don't share a gradient id.
+const gradientId = `flow-fade-${Math.random().toString(36).slice(2, 8)}`;
+---
+
+<svg
+  class:list={['pointer-events-none absolute inset-0 h-full w-full', className]}
+  viewBox="0 0 1440 800"
+  preserveAspectRatio="xMidYMid slice"
+  fill="none"
+  aria-hidden="true"
+  focusable="false"
+>
+  <defs>
+    <linearGradient id={gradientId} x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#C7A87A" stop-opacity="0"></stop>
+      <stop offset="0.45" stop-color="#C7A87A" stop-opacity="0.55"></stop>
+      <stop offset="1" stop-color="#C7A87A" stop-opacity="0"></stop>
+    </linearGradient>
+  </defs>
+  <g stroke={`url(#${gradientId})`} stroke-width="1">
+    {
+      strands.map((i) => (
+        <path
+          d={`M-80 ${620 + i * 14} C 320 ${520 + i * 10}, 640 ${760 - i * 6}, 980 ${560 + i * 8} S 1380 ${300 + i * 12}, 1540 ${240 + i * 10}`}
+          stroke-opacity={1 - i * 0.11}
+        />
+      ))
+    }
+  </g>
+</svg>

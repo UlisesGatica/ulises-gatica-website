@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Espresso & Champagne — brand design tokens
+   Exact brand values. Do not change without updating the brand guidelines.
+   ========================================================================== */
+@theme {
+  /* Brand colors */
+  --color-espresso: #231a16; /* Primary dark background */
+  --color-champagne: #c7a87a; /* Highlights and accents */
+  --color-cream: #f4e9da; /* Primary text and light backgrounds */
+  --color-taupe: #8e7a68; /* Secondary text and accents */
+
+  /* Typography */
+  --font-display: "Cormorant Garamond Variable", "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Manrope Variable", "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Wide tracking used for small uppercase labels */
+  --tracking-label: 0.28em;
+}
+
+/*
+  Accessibility notes on the palette (WCAG contrast against Espresso):
+  - Cream     14.2:1  → all text sizes
+  - Champagne  7.6:1  → all text sizes
+  - Taupe      4.2:1  → large text (24px+, or 19px+ bold), borders and decoration only
+  For small secondary text on Espresso, use `text-cream/75` instead of Taupe.
+*/
+
+@layer base {
+  html {
+    background-color: var(--color-espresso);
+    color: var(--color-cream);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  ::selection {
+    background-color: var(--color-champagne);
+    color: var(--color-espresso);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-champagne);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+@layer components {
+  /* Small uppercase label above headings */
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--color-champagne);
+  }
+
+  /* Thin champagne divider that fades out at both ends */
+  .rule-fade {
+    height: 1px;
+    background: linear-gradient(
+      to right,
+      transparent,
+      color-mix(in srgb, var(--color-champagne) 60%, transparent),
+      transparent
+    );
+  }
+}
